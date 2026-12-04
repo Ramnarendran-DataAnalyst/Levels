@@ -89,6 +89,18 @@ elif uploaded_file is not None:
                     st.info("No settlement values matched the strike window and price range.")
                 else:
                     st.dataframe(result, use_container_width=True, hide_index=True)
+                    st.subheader("Levels to copy")
+                    copy_call, copy_put = st.columns(2)
+                    copy_call.text_area(
+                        "CALL levels",
+                        value=", ".join(str(value) for value in call_values),
+                        height=120,
+                    )
+                    copy_put.text_area(
+                        "PUT levels",
+                        value=", ".join(str(value) for value in put_values),
+                        height=120,
+                    )
                     output = io.StringIO()
                     result.to_csv(output, index=False)
                     st.download_button(
