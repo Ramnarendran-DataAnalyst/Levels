@@ -32,16 +32,8 @@ call_itm_strike = math.ceil(open_value / 100) * 100 - 100
 put_itm_strike = math.floor(open_value / 100) * 100 + 100
 st.subheader("One-step ITM strikes")
 call_col, put_col = st.columns(2)
-call_col.metric("ITM Call strike", f"{call_itm_strike:,.0f}")
-put_col.metric("ITM Put strike", f"{put_itm_strike:,.0f}")
-pine_snippet = (
-    f"callITMStrike = {call_itm_strike:.0f}\n"
-    f"putITMStrike = {put_itm_strike:.0f}\n"
-    'plot(callITMStrike, "1-step ITM Call", color=color.green, linewidth=2)\n'
-    'plot(putITMStrike, "1-step ITM Put", color=color.red, linewidth=2)'
-)
-st.caption("Copy this Pine Script snippet into your indicator to plot the two strike lines:")
-st.code(pine_snippet, language="pine")
+call_col.text_input("Call Level", value=f"{call_itm_strike:.0f}", key="call_level_copy")
+put_col.text_input("Put Level", value=f"{put_itm_strike:.0f}", key="put_level_copy")
 
 if min_settlement > max_settlement:
     st.error("The minimum settlement price must be less than or equal to the maximum price.")
